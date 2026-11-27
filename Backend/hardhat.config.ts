@@ -29,13 +29,13 @@ const config: HardhatUserConfig = {
   networks: {
     sepolia: {
       url: "https://rpc2.sepolia.org",  // replace with your RPC node
-      accounts: ["97a821c7cf94d717739f2b9a67d076152f22fee1997527ed6cb60fb584570ef9"], // replace with your private key
+      accounts: process.env.SEPOLIA_PRIVATE_KEY ? [process.env.SEPOLIA_PRIVATE_KEY] : [], // replace with your private key
       // other settings as needed
     },
     // other networks as needed
   },
   etherscan: {
-    apiKey: "7DCJMQ4BCZ2AQAMN2XVDIW6PHDYBUDG5XW"
+    apiKey: process.env.ETHERSCAN_API_KEY ?? ""
   },
 };
 
